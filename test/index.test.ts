@@ -96,3 +96,16 @@ it(
 		a.ws.close();
 	},
 );
+
+it("guarda avisos de errores y solo los muestra con la clave", async () => {
+	const avisar = (texto: string) =>
+		exports.default.fetch("https://juego.test/api/aviso", {
+			method: "POST",
+			headers: { "content-length": "100", "cf-connecting-ip": "1.2.3.4" },
+			body: JSON.stringify({ texto, donde: "Penal 1" }),
+		});
+	expect((await avisar(" ")).status).toBe(400);
+	for (let i = 0; i < 5; i++) expect((await avisar("No se ve la bandera")).status).toBe(204);
+	expect((await avisar("Otro más")).status).toBe(429);
+	expect((await pedir("/api/avisos")).status).toBe(403);
+});

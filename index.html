@@ -2,6 +2,12 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Cinco penales</title>
 <meta name="claude:search" content="Juego de trivia en español con forma de tanda de penales. Se responden cinco preguntas contra un rival de otro país: cada acierto es un gol y cada error, un penal fallado. Incluye banderas, clásico del día, racha, tabla de países y códigos para desafiar a amigos. Escena ilustrada de un arco en un estadio.">
+<meta name="description" content="Cinco preguntas, país contra país. Si acertás, es gol.">
+<meta property="og:title" content="Cinco penales">
+<meta property="og:description" content="Cinco preguntas, país contra país. Si acertás, es gol.">
+<meta property="og:image" content="https://cinco-penales.leanbecerrand.workers.dev/vista.jpg">
+<meta property="og:url" content="https://cinco-penales.leanbecerrand.workers.dev/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
 <style>
@@ -47,8 +53,12 @@ main{max-width:1080px;margin:auto;padding:22px 16px 40px}
 .ad{border:2px dashed #fff9;border-radius:12px;padding:40px 18px;text-align:center;display:grid;gap:8px}
 .cod{font:700 20px/1.2 ui-monospace,monospace;user-select:all;overflow-wrap:anywhere}
 .caja{background:var(--deep);border-radius:12px;padding:14px;display:grid;gap:10px}
+#beta{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:center;background:#ffe08a;color:var(--ink);font-size:15px;font-weight:600;padding:4px 12px}#beta button{min-height:44px;background:none;color:inherit;text-decoration:underline;font-size:15px;padding:4px 6px}#beta :focus-visible{outline-color:var(--ink)}
+dialog{width:min(460px,calc(100% - 32px));border:0;border-radius:14px;background:var(--deep);color:#fff;padding:20px}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}dialog .go{width:auto;flex:1}
+textarea{font:500 16px/1.4 Barlow,system-ui,sans-serif;width:100%;border:0;border-radius:10px;padding:12px;background:var(--card);color:var(--ink);resize:vertical}
 [hidden]{display:none!important}
 </style></head><body>
+<div id="beta" hidden><span>Versión de prueba. ¿Algo anda mal?</span> <button id="avisar">Avisar un error</button></div>
 <div class="stage">
 <svg id="esc" viewBox="130 -62 460 402" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Arco de fútbol con arquero y pelota">
 <defs><linearGradient id="cie" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
@@ -77,4 +87,5 @@ main{max-width:1080px;margin:auto;padding:22px 16px 40px}
 <div class="glob yo" id="g1" hidden></div><div class="glob el" id="g2" hidden></div>
 </div>
 <main id="m"></main>
+<dialog id="aviso" aria-labelledby="av-h"><form id="av-f"><h2 id="av-h">Avisar un error</h2><label for="av-t">¿Qué pasó?</label><textarea id="av-t" maxlength="500" rows="4" placeholder="Por ejemplo: la bandera no se vio"></textarea><p class="nota">Se envía junto con la pantalla en la que estás, tu país y tu navegador. No pongas datos personales.</p><p id="av-e" role="status"></p><div class="fila"><button class="go" id="av-ok">Enviar</button><button type="button" id="av-no">Cerrar</button></div></form></dialog>
 <script type="module" src="./juego.js"></script></body></html>

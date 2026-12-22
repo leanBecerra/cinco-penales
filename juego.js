@@ -123,7 +123,7 @@ function buscarReal(fijo){
   w.onmessage=e=>{if(w!==ws)return;const d=JSON.parse(e.data);if(d.t==="frase")globo("#g2",FRASES[d.f]);else if(d.t==="pateo")pateo();else fila=fila.then(()=>w===ws&&manejar(d))};
   w.onclose=()=>{if(w!==ws||fin)return;ws=null;limpiar();G=null;$("#marc").hidden=true;
     m.innerHTML=`<div class="col cen"><h2>Se cortó la conexión</h2><p>Esta partida no sumó puntos.</p><button class="go" id="re">Buscar otro rival</button><button id="ini">Volver al inicio</button></div>`;$("#re").onclick=()=>buscar();$("#ini").onclick=inicio}}
-addEventListener("keydown",e=>{if(G&&G.resp&&/^[1-4]$/.test(e.key)&&$("#ops")&&!e.target.closest("input,select"))G.resp(+e.key-1)});
+addEventListener("keydown",e=>{if(!av.open&&G&&G.resp&&/^[1-4]$/.test(e.key)&&$("#ops")&&!e.target.closest("input,select"))G.resp(+e.key-1)});
 
 function final(a,b){
   limpiar();quieto();const g=G;let gana=a>b,nota="";
@@ -137,18 +137,30 @@ function cierre({a,b,gana,p,doble,nota,cod:c,amistoso}){
   const txt=`${P[S.cc].nombre} ${a}-${b} ${P[g.riv.cc].nombre}\n${g.yo.map(x=>x?"⚽":"❌").join("")}${c?`\n¿Me ganás con las mismas preguntas? Código: ${c}`:""}${ONLINE?"\n"+location.origin:""}`;
   window.scrollTo(0,0);
   m.innerHTML=`<div class="col"><div class="cen"><h1>${gana?`¡Ganó ${esc(P[S.cc].nombre)}!`:`Ganó ${esc(P[g.riv.cc].nombre)}`}</h1><p>${nota} ${amistoso?"Fue un amistoso: no suma en la tabla.":`Sumaste ${p} ${p===1?"punto":"puntos"} para tu país${doble?", con el doble del clásico":""}.`} <span id="ra">Racha: ${S.racha}.</span></p></div>
-${!gana&&antes>1?`<button id="salvar">Ver un anuncio y salvar la racha de ${antes}</button>`:""}
+${!ONLINE&&!gana&&antes>1?`<button id="salvar">Ver un anuncio y salvar la racha de ${antes}</button>`:""}
 <button class="go" id="otra">Otro rival</button><button id="ini">Volver al inicio</button>${frases()}
 <div class="caja">${c?`<b>Desafiá a alguien con estas preguntas</b><p class="cod">${c}</p>`:""}<button id="cop">Copiar resultado${c?" y código":""}</button></div>
 <h2>Las respuestas</h2><ul class="resumen">${g.res.map(({q,bien})=>`<li>${q.img?flag(q.img)+" ":""}${esc(q.t)}<b>${bien?"⚽":"✕"} ${esc(q.ok)}</b></li>`).join("")}</ul></div>`;
-  const sale=f=>()=>S.pj%2===0?anuncio("Anuncio entre partidas","Aparecería cada dos partidas.",f):f();
+  const sale=f=>()=>!ONLINE&&S.pj%2===0?anuncio("Anuncio entre partidas","Aparecería cada dos partidas.",f):f();
   $("#otra").onclick=sale(()=>buscar());$("#ini").onclick=sale(inicio);
   if($("#salvar"))$("#salvar").onclick=()=>anuncio("Anuncio con recompensa","La persona elige verlo para no perder la racha.",()=>{S.racha=antes;save();inicio()});
   $("#cop").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch{b.textContent="No se pudo copiar. Seleccioná el código de arriba."}}}
 function anuncio(t,d,f){limpiar();G=null;$("#marc").hidden=true;window.scrollTo(0,0);m.innerHTML=`<div class="col"><div class="ad"><h2>${t}</h2><p>${d} Acá no hay ninguna red publicitaria conectada.</p></div><button class="go" id="seg">Continuar</button></div>`;$("#seg").onclick=f}
 
+// Avisos de errores
+const av=$("#aviso"),avT=$("#av-t"),avE=$("#av-e");
+$("#avisar").onclick=()=>{avE.textContent="";$("#av-ok").disabled=false;av.showModal()};
+$("#av-no").onclick=()=>av.close();
+$("#av-f").onsubmit=async e=>{e.preventDefault();const texto=avT.value.trim();if(!texto){avE.textContent="Contanos qué pasó.";return}
+  const donde=$("#preg")?.textContent||$("h1")?.textContent||$("h2")?.textContent||"";$("#av-ok").disabled=true;
+  try{const r=await fetch("api/aviso",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({texto,donde})});
+    if(r.ok){avT.value="";avE.textContent="¡Gracias! Ya nos llegó.";return}
+    avE.textContent=r.status===429?"Ya recibimos varios avisos tuyos. Probá en una hora.":"No se pudo enviar. Probá de nuevo."}
+  catch{avE.textContent="No se pudo enviar. Revisá tu conexión."}
+  $("#av-ok").disabled=false};
+
 // Con servidor hay rivales reales y el país sale de la conexión; sin servidor es una demostración
 let ONLINE=false,TABLA=null;
 const tablaReal=async()=>{try{const x=await fetch("api/tabla");if(x.ok)TABLA=await x.json()}catch{}};
-try{const x=await fetch("api/yo"+location.search);if(x.ok){const d=await x.json();if(d.cc){ONLINE=true;S.cc=d.cc;pais(d.cc);save();await tablaReal()}}}catch{}
+try{const x=await fetch("api/yo"+location.search);if(x.ok){const d=await x.json();if(d.cc){ONLINE=true;$("#beta").hidden=false;S.cc=d.cc;pais(d.cc);save();await tablaReal()}}}catch{}
 inicio();

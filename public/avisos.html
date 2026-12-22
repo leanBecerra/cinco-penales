@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Avisos de Cinco penales</title>
+		<meta name="robots" content="noindex" />
+		<meta name="referrer" content="no-referrer" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<style>
+			body {
+				margin: 0;
+				background: #0c5630;
+				color: #fff;
+				font:
+					16px/1.5 system-ui,
+					sans-serif;
+			}
+			main {
+				max-width: 720px;
+				margin: auto;
+				padding: 24px 16px;
+			}
+			li {
+				background: #13713e;
+				border-radius: 10px;
+				padding: 14px;
+				margin: 0 0 10px;
+				overflow-wrap: anywhere;
+			}
+			ul {
+				list-style: none;
+				padding: 0;
+			}
+			b {
+				display: block;
+				font-size: 18px;
+				white-space: pre-wrap;
+			}
+			small {
+				display: block;
+				font-size: 14px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Avisos de errores</h1>
+			<p id="e">Cargando</p>
+			<ul id="l"></ul>
+		</main>
+		<script>
+			(async () => {
+				const e = document.getElementById("e");
+				try {
+					const r = await fetch("/api/avisos", { headers: { "x-clave": location.hash.slice(1) } });
+					if (r.status === 403) {
+						e.textContent = "Este link no es válido. Usá el link completo.";
+						return;
+					}
+					const a = await r.json();
+					e.textContent = a.length
+						? a.length === 1
+							? "1 aviso, del más nuevo al más viejo."
+							: a.length + " avisos, del más nuevo al más viejo."
+						: "Todavía no hay avisos.";
+					for (const x of a) {
+						const li = document.createElement("li"),
+							add = (t, s) => {
+								const n = document.createElement(t);
+								n.textContent = s;
+								li.append(n);
+							};
+						add("b", x.texto);
+						add(
+							"small",
+							new Date(x.fecha).toLocaleString("es-AR") + (x.cc ? ", " + x.cc.toUpperCase() : ""),
+						);
+						add("small", "Pantalla: " + x.donde);
+						add("small", x.equipo);
+						document.getElementById("l").append(li);
+					}
+				} catch {
+					e.textContent = "No se pudieron cargar los avisos.";
+				}
+			})();
+		</script>
+	</body>
+</html>

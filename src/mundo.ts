@@ -22,6 +22,8 @@ const PRESENTACION = 1_700;
 const ANIMACION = 3_400;
 const POR_IP = 20;
 const GRABADAS = 400;
+const AVISOS = 500;
+const AVISOS_POR_IP = 5; // por hora
 
 type Tipo = "vivo" | "grabada" | "maquina";
 
@@ -35,6 +37,12 @@ interface Jugador {
 	vistas: Set<string>;
 	reloj?: ReturnType<typeof setTimeout>;
 	duelo?: Duelo;
+}
+interface Aviso {
+	texto: string;
+	donde: string;
+	cc: string;
+	equipo: string;
 }
 interface Lado {
 	cc: string;
@@ -70,12 +78,15 @@ const enviar = (j: Jugador | undefined, d: unknown) => {
 export class Mundo extends DurableObject {
 	private cola: Jugador[] = [];
 	private conexiones = new Map<string, number>();
+	private avisosPorIp = new Map<string, number>();
+	private horaAvisos = 0;
 
 	constructor(ctx: DurableObjectState, env: Env) {
 		super(ctx, env);
 		ctx.storage.sql.exec(`
 			CREATE TABLE IF NOT EXISTS puntos (semana INTEGER, cc TEXT, pts INTEGER, partidas INTEGER, PRIMARY KEY (semana, cc)) WITHOUT ROWID;
 			CREATE TABLE IF NOT EXISTS grabadas (id INTEGER PRIMARY KEY AUTOINCREMENT, jugador TEXT, cc TEXT, tema TEXT, semilla INTEGER, hits TEXT, ts TEXT);
+			CREATE TABLE IF NOT EXISTS avisos (id INTEGER PRIMARY KEY AUTOINCREMENT, fecha INTEGER, texto TEXT, donde TEXT, cc TEXT, equipo TEXT);
 			CREATE TABLE IF NOT EXISTS clasicos (dia INTEGER, jugador TEXT, PRIMARY KEY (dia, jugador)) WITHOUT ROWID;
 		`);
 	}
@@ -98,6 +109,36 @@ export class Mundo extends DurableObject {
 					)
 					.toArray()[0]?.cc ?? null,
 		};
+	}
+
+	avisar(ip: string, a: Aviso): boolean {
+		const hora = Math.floor(Date.now() / 3_600_000);
+		if (hora !== this.horaAvisos) {
+			this.horaAvisos = hora;
+			this.avisosPorIp.clear();
+		}
+		const n = this.avisosPorIp.get(ip) ?? 0;
+		if (n >= AVISOS_POR_IP) return false;
+		this.avisosPorIp.set(ip, n + 1);
+		const sql = this.ctx.storage.sql;
+		sql.exec(
+			"INSERT INTO avisos (fecha, texto, donde, cc, equipo) VALUES (?, ?, ?, ?, ?)",
+			Date.now(),
+			a.texto,
+			a.donde,
+			a.cc,
+			a.equipo,
+		);
+		sql.exec("DELETE FROM avisos WHERE id <= (SELECT MAX(id) FROM avisos) - ?", AVISOS);
+		return true;
+	}
+
+	avisos() {
+		return this.ctx.storage.sql
+			.exec<{ fecha: number; texto: string; donde: string; cc: string; equipo: string }>(
+				"SELECT fecha, texto, donde, cc, equipo FROM avisos ORDER BY id DESC",
+			)
+			.toArray();
 	}
 
 	fetch(request: Request): Response {
