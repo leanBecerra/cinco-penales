@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cinco penales</title>
+<meta name="claude:search" content="Juego de trivia en español con forma de tanda de penales. Se responden cinco preguntas contra un rival de otro país: cada acierto es un gol y cada error, un penal fallado. Incluye banderas, clásico del día, racha, tabla de países y códigos para desafiar a amigos. Escena ilustrada de un arco en un estadio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#9ad8f7,#17254d);--sky2:light-dark(#dff3fb,#33508c);--stand:light-dark(#4d7fa3,#101b38);--grass:light-dark(#13713e,#0b4327);--grass2:light-dark(#1a8149,#0f5030);--deep:light-dark(#0c5630,#072e1a);--card:light-dark(#fff,#f3f6ef);--ink:#10241a;--hot:#ff5a36;--line:#ffffff40}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--grass);color:#fff;font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.marca,.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,9vw,56px)}h2{font-size:28px}
+p{margin:0}
+button,select,input{font:700 17px/1.2 Barlow,system-ui,sans-serif;min-height:48px;border-radius:10px;border:0;padding:10px 16px}
+button{cursor:pointer;background:#ffffff22;color:#fff}
+button:hover{background:#ffffff33}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--hot);color:#2a0a02;font-size:20px;min-height:58px;width:100%}.go:hover{background:#ff7354}
+select,input{background:var(--card);color:var(--ink);width:100%}
+img.f{width:1.5em;height:1.125em;border-radius:3px;object-fit:cover;vertical-align:-.18em;box-shadow:0 0 0 1px #0003}
+#esc{display:block;width:100%;height:clamp(190px,34vh,340px);background:var(--sky)}
+#marc{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:#0b1f16e8;border-radius:12px;padding:8px 12px}
+#marc .l:last-child{text-align:right}
+#marc b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#marc .num{font-size:34px}
+.pts{display:inline-flex;gap:4px;height:12px}.pts i{width:12px;height:12px;border-radius:50%;border:2px solid #fff8}.pts .g{background:#58e08a;border-color:#58e08a}.pts .e{background:var(--hot);border-color:var(--hot);border-radius:2px}
+.stage{position:relative}
+.glob{position:absolute;bottom:12px;background:#fff;color:var(--ink);font-weight:700;padding:6px 12px;border-radius:14px}.glob.yo{left:max(12px,calc(50% - 270px))}.glob.el{right:max(12px,calc(50% - 270px))}
+main{max-width:1080px;margin:auto;padding:22px 16px 40px}
+.col{max-width:600px;margin:auto;display:grid;gap:14px}
+.dos{display:grid;gap:32px}@media(min-width:820px){.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+.dos>section{display:grid;gap:14px;align-content:start}
+.fila button{flex:none}.fila{display:flex;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;min-height:44px;padding:8px 14px}.chips [aria-pressed=true]{background:#fff;color:var(--ink)}
+.clas{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;text-align:left;background:var(--deep);align-items:center}.clas small,.nota{font-size:14px;font-weight:500;opacity:.92}.clas small{display:block}.clas .num{font-size:32px}
+.tabla{list-style:none;margin:0;padding:0;display:grid;gap:4px}.tabla li{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;padding:9px 12px;background:var(--deep);border-radius:8px;overflow:hidden}.tabla li>*{position:relative}.tabla i{position:absolute;inset:0 auto 0 0;background:var(--grass2)}.tabla .mio{background:#fff;color:var(--ink);font-weight:700}.tabla .mio i{background:light-dark(#cdebd8,#bfe3cd)}
+#preg{font:700 clamp(21px,4.6vw,27px)/1.2 Barlow,sans-serif;text-align:center;text-wrap:balance}
+#band{display:block;width:min(170px,44vw);margin:auto;border-radius:8px;box-shadow:0 0 0 1px #0004}
+#ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){#ops{gap:8px}#ops button{font-size:16px;padding:8px}}
+#ops button{background:var(--card);color:var(--ink);min-height:62px;overflow-wrap:anywhere}
+#ops button:disabled{opacity:.55;cursor:default}#ops button.ok{background:#58e08a;opacity:1}#ops button.mal{background:var(--hot);opacity:1}#ops button.sel{outline:3px solid #fff;opacity:1}
+.reloj{height:8px;background:var(--deep);border-radius:4px;overflow:hidden}.reloj i{display:block;height:100%;background:#fff;transform-origin:0}
+.cen{text-align:center}
+.resumen{list-style:none;padding:0;margin:0;display:grid;gap:6px}.resumen li{background:var(--deep);border-radius:8px;padding:9px 12px;font-size:15px}.resumen b{display:block}
+.ad{border:2px dashed #fff9;border-radius:12px;padding:40px 18px;text-align:center;display:grid;gap:8px}
+.cod{font:700 20px/1.2 ui-monospace,monospace;user-select:all;overflow-wrap:anywhere}
+.caja{background:var(--deep);border-radius:12px;padding:14px;display:grid;gap:10px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="stage">
+<svg id="esc" viewBox="130 -62 460 402" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Arco de fútbol con arquero y pelota">
+<defs><linearGradient id="cie" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<pattern id="red" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M16 0L0 16" stroke="#fff" stroke-width="1.2" opacity=".55"/></pattern>
+<clipPath id="cp"><circle r="17"/></clipPath></defs>
+<rect x="-3000" y="-62" width="6720" height="402" fill="url(#cie)"/>
+<path d="M-3000 150H-640Q360 26 1360 150H3720V260H-3000Z" fill="var(--stand)"/><g id="gente"></g>
+<rect x="-3000" y="222" width="6720" height="26" fill="#fff"/><rect x="-3000" y="240" width="6720" height="8" fill="#0002"/>
+<rect x="-3000" y="248" width="6720" height="100" fill="var(--grass2)"/><path d="M-3000 276H3720V306H-3000Z" fill="var(--grass)" opacity=".6"/>
+<path d="M60 340L128 262H592L660 340" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>
+<path d="M172 88L196 104V250H172ZM548 88L524 104V250H548Z" fill="#fff" opacity=".2"/>
+<rect id="malla" x="172" y="88" width="376" height="166" fill="url(#red)"/>
+<path d="M170 258V86H550V258" fill="none" stroke="#0003" stroke-width="9" transform="translate(4 3)"/><path d="M170 258V86H550V258" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<ellipse cx="360" cy="260" rx="46" ry="6" fill="#0003"/>
+<g transform="translate(360 256)"><g id="arq">
+<path d="M-15 -52L-20 -4M15 -52L20 -4" stroke="#e2b48e" stroke-width="12" stroke-linecap="round"/><path d="M-19 -24L-21 -5M19 -24L21 -5" stroke="#fff" stroke-width="13"/><path d="M-30 0H-13M13 0H30" stroke="#1c1c1c" stroke-width="9" stroke-linecap="round"/>
+<path d="M-25 -72H25L28 -40H3L0 -52L-3 -40H-28Z" fill="#1d2b26"/>
+<path class="cam" d="M-22 -108L-52 -128M22 -108L52 -128" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<path class="cam2" d="M-25 -116Q0 -106 25 -116L27 -66H-27Z" fill="#fff"/><path d="M8 -112L25 -116L27 -66H12Z" fill="#0002"/>
+<circle cx="-57" cy="-133" r="11" fill="#ff5a36"/><circle cx="57" cy="-133" r="11" fill="#ff5a36"/>
+<rect x="-7" y="-122" width="14" height="14" fill="#d49f78"/><circle cy="-135" r="19" fill="#e9bd98"/><path d="M-20 -136Q-20 -158 0 -157Q21 -158 20 -136Q12 -147 -4 -146Q-14 -146 -20 -136Z" fill="#33211a"/>
+<circle cx="-7" cy="-135" r="2.4"/><circle cx="7" cy="-135" r="2.4"/><path d="M-6 -126Q0 -122 6 -126" fill="none" stroke="#7a3b2a" stroke-width="2.4" stroke-linecap="round"/></g></g>
+<g transform="translate(360 312)"><ellipse id="som" cy="17" rx="17" ry="4" fill="#0004"/><g id="pel"><circle r="17" fill="#fff"/><g clip-path="url(#cp)"><path d="M0 -7L7 -2L4 6H-4L-7 -2ZM0 -18L6 -14L0 -10L-6 -14ZM17 -6L12 0L17 8ZM-17 -6L-12 0L-17 8ZM9 17L7 11L14 9ZM-9 17L-7 11L-14 9Z" fill="#1b2a24"/><path d="M-17 17A24 24 0 0 0 17 -6V17Z" fill="#0002"/></g></g></g>
+</svg>
+<div id="marc" hidden><div class="l"><b id="n1"></b><span class="pts" id="p1"></span></div><div class="num" id="tan" aria-live="polite">0 - 0</div><div class="l"><b id="n2"></b><span class="pts" id="p2"></span></div></div>
+<div class="glob yo" id="g1" hidden></div><div class="glob el" id="g2" hidden></div>
+</div>
+<main id="m"></main>
+<script type="module" src="./juego.js"></script></body></html>
