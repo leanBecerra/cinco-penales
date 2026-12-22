@@ -152,7 +152,7 @@ const av=$("#aviso"),avT=$("#av-t"),avE=$("#av-e");
 $("#avisar").onclick=()=>{avE.textContent="";$("#av-ok").disabled=false;av.showModal()};
 $("#av-no").onclick=()=>av.close();
 $("#av-f").onsubmit=async e=>{e.preventDefault();const texto=avT.value.trim();if(!texto){avE.textContent="Contanos qué pasó.";return}
-  const donde=$("#preg")?.textContent||$("h1")?.textContent||$("h2")?.textContent||"";$("#av-ok").disabled=true;
+  const donde=$("#preg")?.textContent||$("main h1")?.textContent||$("main h2")?.textContent||"";$("#av-ok").disabled=true;
   try{const r=await fetch("api/aviso",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({texto,donde})});
     if(r.ok){avT.value="";avE.textContent="¡Gracias! Ya nos llegó.";return}
     avE.textContent=r.status===429?"Ya recibimos varios avisos tuyos. Probá en una hora.":"No se pudo enviar. Probá de nuevo."}

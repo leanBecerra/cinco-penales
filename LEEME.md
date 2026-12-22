@@ -1,6 +1,6 @@
 # Cinco penales
 
-Duelo de cinco preguntas, país contra país. En línea: https://cinco-penales.leanbecerrand.workers.dev/
+Duelo de cinco preguntas, país contra país. En línea: https://cinco-penales.fun-ia.workers.dev/
 
 Cada cambio en `main` se publica solo con Cloudflare Workers Builds.
 
