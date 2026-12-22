@@ -1,6 +1,8 @@
 # Cinco penales
 
-Duelo de cinco preguntas, país contra país.
+Duelo de cinco preguntas, país contra país. En línea: https://cinco-penales.leanbecerrand.workers.dev/
+
+Cada cambio en `main` se publica solo con Cloudflare Workers Builds.
 
 - `index.html`, `juego.js`: el juego. Sin servidor funciona como demostración, con rival simulado.
 - `compartido.js`: países, preguntas y sorteo, usados por el juego y el servidor.
