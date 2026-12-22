@@ -10,3 +10,7 @@ Duelo de cinco preguntas, país contra país.
 `npm run dev` lo abre en la computadora (con `?cc=BR` se prueba otro país, solo ahí), `npm test` corre las pruebas y `npm run deploy` lo sube a Cloudflare.
 
 Banderas: flag-icons 7.2.3 (licencia MIT).
+
+## Avisos de errores
+
+El cartel de arriba manda los avisos a `/api/aviso`. Se leen en `/avisos.html#CLAVE`; en `src/index.ts` está solo el SHA-256 de la clave. Se guardan los últimos 500.
